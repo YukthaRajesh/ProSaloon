@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | ProSaloon</title>
+
+    <link rel="stylesheet" href="/css/owner.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">Pro<span>Saloon</span></h2>
+
+        <p class="sidebar-label">OWNER MENU</p>
+
+        <a href="#overview" class="nav-link active">
+            Overview
+        </a>
+
+        <a href="#salon-section" class="nav-link">
+            My Salon
+        </a>
+
+        <a href="#services-section" class="nav-link">
+            Services
+        </a>
+
+        <a href="/pages/owner/appointments.html" class="nav-link">
+            Appointments
+        </a>
+
+        <button id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="small-heading">OWNER PORTAL</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="owner-profile">
+                <div class="profile-icon">O</div>
+                <span id="ownerName">Salon Owner</span>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome-banner" id="overview">
+
+            <div>
+                <p>WELCOME TO PROSALOON</p>
+
+                <h2>Manage your salon business</h2>
+
+                <span>
+                    Manage your salon profile, services and prices in one place.
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Salon Status</p>
+                <h2 id="salonStatus">Not Registered</h2>
+                <span>Registration status</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Services</p>
+                <h2 id="serviceCount">0</h2>
+                <span>Services offered</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Starting Price</p>
+                <h2 id="startingPrice">₹0</h2>
+                <span>Lowest service price</span>
+            </div>
+
+        </section>
+
+
+        <!-- SALON FORM -->
+
+        <section class="panel" id="salon-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="small-heading">BUSINESS PROFILE</p>
+                    <h2>My Salon</h2>
+                </div>
+
+            </div>
+
+
+            <form id="salonForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Salon Name *</label>
+
+                        <input
+                            type="text"
+                            id="salonName"
+                            placeholder="Enter salon name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Phone Number *</label>
+
+                        <input
+                            type="tel"
+                            id="salonPhone"
+                            placeholder="10 digit phone number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>Description</label>
+
+                        <textarea
+                            id="salonDescription"
+                            placeholder="Describe your salon"
+                            rows="3"
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>Address *</label>
+
+                        <input
+                            type="text"
+                            id="salonAddress"
+                            placeholder="Enter complete address"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>City *</label>
+
+                        <input
+                            type="text"
+                            id="salonCity"
+                            placeholder="Enter city"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="salonSubmitBtn"
+                    class="primary-btn"
+                >
+                    Register Salon
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- SERVICES -->
+
+        <section class="panel" id="services-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="small-heading">SALON MANAGEMENT</p>
+                    <h2>Manage Services</h2>
+                </div>
+
+            </div>
+
+
+            <p class="helper-text" id="serviceHelp">
+                Register your salon before adding services.
+            </p>
+
+
+            <form id="serviceForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Service Name *</label>
+
+                        <input
+                            type="text"
+                            id="serviceName"
+                            placeholder="Example: Haircut"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Price (₹) *</label>
+
+                        <input
+                            type="number"
+                            id="servicePrice"
+                            min="0"
+                            step="1"
+                            placeholder="500"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Duration (minutes) *</label>
+
+                        <input
+                            type="number"
+                            id="serviceDuration"
+                            min="1"
+                            step="1"
+                            placeholder="45"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>Description</label>
+
+                        <textarea
+                            id="serviceDescription"
+                            rows="3"
+                            placeholder="Describe this service"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="button-row">
+
+                    <button
+                        type="submit"
+                        id="serviceSubmitBtn"
+                        class="primary-btn"
+                    >
+                        Add Service
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelEditBtn"
+                        class="secondary-btn hidden"
+                    >
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <div class="service-list-heading">
+                <h3>Your Services</h3>
+            </div>
+
+
+            <div id="serviceList" class="service-list">
+
+                <p class="empty-message">
+                    No services added yet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 ProSaloon. Owner Management Portal.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CUSTOM POPUP -->
+
+<div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+>
+
+    <div id="toastIcon" class="toast-icon">
+        ✓
+    </div>
+
+    <div>
+
+        <strong id="toastTitle">
+            Success
+        </strong>
+
+        <p id="toastMessage">
+            Operation completed.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="/js/owner.js" defer></script>
+
+</body>
+</html>

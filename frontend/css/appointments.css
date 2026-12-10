@@ -1,0 +1,318 @@
+
+.appointments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.appointments-header h1 {
+    margin: 10px 0;
+    color: #211b16;
+    font-size: 32px;
+}
+
+.appointments-header p,
+.appointments-toolbar p {
+    color: #888;
+    margin: 0;
+}
+
+.refresh-btn {
+    background: #211b16;
+    color: #e6bd79;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.appointment-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.appointment-stat {
+    background: #fff;
+    border: 1px solid #eee5d7;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.appointment-stat span {
+    color: #888;
+    font-size: 13px;
+}
+
+.appointment-stat h2 {
+    margin: 12px 0 0;
+    font-size: 30px;
+    color: #211b16;
+}
+
+.pending-stat h2 {
+    color: #bd8730;
+}
+
+.confirmed-stat h2 {
+    color: #27834b;
+}
+
+.completed-stat h2 {
+    color: #5365a5;
+}
+
+.appointments-panel {
+    background: #fff;
+    border: 1px solid #eee5d7;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.appointments-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.appointments-toolbar h2 {
+    color: #211b16;
+    margin: 0 0 7px;
+}
+
+.appointments-toolbar select {
+    padding: 11px 15px;
+    border: 1px solid #ddd2c2;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.appointment-card {
+    border: 1px solid #eee5d7;
+    border-radius: 11px;
+    padding: 22px;
+    margin-bottom: 18px;
+    transition: 0.2s;
+}
+
+.appointment-card:hover {
+    border-color: #c49b5a;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.04);
+}
+
+.appointment-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 16px;
+}
+
+.appointment-card-header h3 {
+    color: #30271e;
+    margin: 0 0 7px;
+}
+
+.appointment-card-header p {
+    color: #888;
+    margin: 0;
+    font-size: 13px;
+}
+
+.owner-status {
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.owner-status.pending {
+    background: #fff1d7;
+    color: #986a20;
+}
+
+.owner-status.confirmed {
+    background: #e2f5e7;
+    color: #287d45;
+}
+
+.owner-status.rejected,
+.owner-status.cancelled {
+    background: #fde8e8;
+    color: #b53a3a;
+}
+
+.owner-status.completed {
+    background: #e8edff;
+    color: #4059a8;
+}
+
+.appointment-customer {
+    margin: 18px 0;
+    padding: 15px;
+    background: #faf7f1;
+    border-radius: 8px;
+}
+
+.appointment-customer strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #30271e;
+}
+
+.appointment-customer p {
+    color: #777;
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.owner-booking-services {
+    margin: 18px 0;
+}
+
+.owner-booking-service {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    color: #555;
+    border-bottom: 1px solid #f1eee9;
+}
+
+.owner-booking-service strong {
+    color: #a17a3d;
+}
+
+.appointment-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 15px;
+    background: #faf7f1;
+    border-radius: 8px;
+}
+
+.appointment-meta span {
+    display: block;
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.appointment-meta strong {
+    color: #30271e;
+    font-size: 14px;
+}
+
+.appointment-total {
+    color: #a17a3d;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+.appointment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.appointment-actions button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.confirm-btn {
+    background: #287d45;
+    color: white;
+}
+
+.reject-btn {
+    background: #fff0f0;
+    color: #ba3939;
+}
+
+.complete-btn {
+    background: #293b70;
+    color: white;
+}
+
+.appointment-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.no-appointments {
+    text-align: center;
+    padding: 50px 15px;
+    color: #888;
+}
+
+.appointments-loading {
+    text-align: center;
+    color: #888;
+    padding: 30px;
+}
+
+.appointment-toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #211b16;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(15px);
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.appointment-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 1000px) {
+    .appointment-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .appointments-header,
+    .appointments-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .appointment-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .appointment-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .appointment-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .appointments-panel {
+        padding: 15px;
+    }
+}

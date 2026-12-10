@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Salons | ProSaloon</title>
+    <link rel="stylesheet" href="/css/customer.css">
+</head>
+<body>
+
+<header class="customer-header">
+    <a href="/" class="logo">ProSaloon<span>.</span></a>
+
+   <nav>
+    <a href="/pages/customer/dashboard.html">Explore Salons</a>
+    <a href="/pages/customer/my-bookings.html">My Bookings</a>
+    <a href="#" onclick="logout()">Logout</a>
+</nav>
+</header>
+
+<main class="customer-main">
+
+    <section class="welcome-section">
+        <div class="welcome-content">
+            <span class="eyebrow">THE PROSALOON EXPERIENCE</span>
+            <h1>Beauty and self-care,<br>all in one place.</h1>
+            <p>Discover salons, explore professional services and find the right experience for you.</p>
+        </div>
+        <div class="welcome-decoration">P</div>
+    </section>
+
+    <section class="search-panel">
+        <div class="search-heading">
+            <h2>Find your salon</h2>
+            <p>Search by salon name or location.</p>
+        </div>
+
+        <div class="search-controls">
+            <input type="text" id="searchName" placeholder="Salon name">
+            <input type="text" id="searchCity" placeholder="City or location">
+            <button onclick="loadSalons()">Search</button>
+        </div>
+    </section>
+
+    <section class="salon-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">DISCOVER YOUR NEXT VISIT</span>
+                <h2>Featured Salons</h2>
+                <p>Explore our salon collection and available services.</p>
+            </div>
+            <span id="salonCount" class="salon-count"></span>
+        </div>
+
+        <div id="salonList" class="salon-grid">
+            <p>Loading salons...</p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="customer-footer">
+    <h2>ProSaloon.</h2>
+    <p>Your beauty. Your style. Your time.</p>
+    <p>© 2026 ProSaloon. All rights reserved.</p>
+</footer>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/customer.js"></script>
+
+</body>
+</html>

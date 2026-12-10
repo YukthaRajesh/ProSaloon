@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments | ProSaloon</title>
+    <link rel="stylesheet" href="/css/owner-appointments.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <a href="/pages/owner/dashboard.html" class="brand">
+            ProSaloon<span>.</span>
+        </a>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="/pages/owner/dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Overview
+            </a>
+
+            <a href="/pages/owner/dashboard.html#salon-section" class="nav-link">
+                <span class="nav-icon">▣</span>
+                My Salon
+            </a>
+
+            <a href="/pages/owner/dashboard.html#services-section" class="nav-link">
+                <span class="nav-icon">✂</span>
+                Services
+            </a>
+
+            <a href="/pages/owner/appointments.html" class="nav-link active">
+                <span class="nav-icon">▤</span>
+                Appointments
+                <span class="active-dot"></span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <span class="help-icon">?</span>
+                <div>
+                    <strong>Need help?</strong>
+                    <small>Manage your bookings here.</small>
+                </div>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                <span>↪</span> Logout
+            </button>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">WORKSPACE / APPOINTMENTS</p>
+                <h1>Appointments</h1>
+                <p class="page-subtitle">
+                    Manage customer bookings and keep your salon running smoothly.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="owner-avatar">O</div>
+                <div class="owner-details">
+                    <strong id="ownerName">Salon Owner</strong>
+                    <span>Salon Administrator</span>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="welcome-strip">
+            <div>
+                <span class="welcome-label">BOOKING MANAGEMENT</span>
+                <h2>Your appointments, all in one place.</h2>
+                <p>Review requests, confirm bookings and track completed appointments.</p>
+            </div>
+
+            <button id="refreshBtn" class="refresh-btn">
+                <span>↻</span> Refresh
+            </button>
+        </section>
+
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon total-icon">▤</span>
+                    <span class="stat-caption">ALL BOOKINGS</span>
+                </div>
+                <h2 id="totalCount">0</h2>
+                <p>Total appointments</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon pending-icon">◷</span>
+                    <span class="stat-caption">NEEDS ATTENTION</span>
+                </div>
+                <h2 id="pendingCount">0</h2>
+                <p>Pending requests</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon confirmed-icon">✓</span>
+                    <span class="stat-caption">SCHEDULED</span>
+                </div>
+                <h2 id="confirmedCount">0</h2>
+                <p>Confirmed bookings</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon completed-icon">★</span>
+                    <span class="stat-caption">FINISHED</span>
+                </div>
+                <h2 id="completedCount">0</h2>
+                <p>Completed appointments</p>
+            </article>
+
+        </section>
+
+
+        <section class="appointments-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-eyebrow">YOUR SCHEDULE</span>
+                    <h2>Booking requests</h2>
+                    <p>View customer details and manage appointment status.</p>
+                </div>
+
+                <div class="filter-area">
+                    <label for="statusFilter">Filter by status</label>
+                    <select id="statusFilter">
+                        <option value="all">All appointments</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <div class="table-heading">
+                <span>APPOINTMENT DETAILS</span>
+                <span>STATUS</span>
+            </div>
+
+            <div id="appointmentsList" class="appointments-list">
+                <div class="loading-state">
+                    <div class="loader"></div>
+                    <p>Loading your appointments...</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+            <span>© 2026 ProSaloon</span>
+            <span>Owner Management Portal</span>
+        </footer>
+
+    </main>
+</div>
+
+
+<div id="appointmentToast" class="toast" role="status" aria-live="polite">
+    <span id="toastIcon" class="toast-icon">✓</span>
+    <div>
+        <strong id="toastTitle">Success</strong>
+        <p id="toastMessage">Appointment updated successfully.</p>
+    </div>
+</div>
+
+
+<script src="/js/owner-appointments.js" defer></script>
+</body>
+</html>

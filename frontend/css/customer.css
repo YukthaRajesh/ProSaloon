@@ -1,0 +1,320 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #faf9f6;
+    color: #29251f;
+}
+
+.customer-header {
+    height: 78px;
+    background: #191815;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+}
+
+.logo {
+    color: #d4b078;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: white;
+}
+
+.customer-header nav {
+    display: flex;
+    gap: 35px;
+}
+
+.customer-header nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.customer-header nav a:hover,
+.customer-header nav a.active {
+    color: #d4b078;
+}
+
+.customer-main {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.welcome-section {
+    margin-top: 40px;
+    min-height: 300px;
+    padding: 55px;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #211e19, #55432c);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.eyebrow {
+    display: block;
+    color: #bd9658;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+
+.welcome-section h1 {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    line-height: 1.25;
+    margin-bottom: 17px;
+}
+
+.welcome-section p {
+    color: #e5ded3;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.welcome-decoration {
+    position: absolute;
+    right: 65px;
+    top: -70px;
+    color: rgba(255,255,255,0.06);
+    font-family: Georgia, serif;
+    font-size: 360px;
+}
+
+.search-panel {
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    margin: 35px 0 55px;
+    border: 1px solid #eee9df;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.035);
+}
+
+.search-heading h2,
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.search-heading p,
+.section-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+.search-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 140px;
+    gap: 13px;
+    margin-top: 23px;
+}
+
+.search-controls input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e5dfd4;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-controls input:focus {
+    border-color: #b28a4a;
+}
+
+.search-controls button {
+    border: none;
+    background: #b28a4a;
+    color: white;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-controls button:hover {
+    background: #8f6c39;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+}
+
+.salon-count {
+    color: #96733e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.salon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    padding-bottom: 65px;
+}
+
+.salon-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 1px solid #eee9df;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.045);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.salon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.09);
+}
+
+.salon-card-banner {
+    height: 115px;
+    background: linear-gradient(125deg, #29241d, #8b704b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e4c38e;
+    font-family: Georgia, serif;
+    font-size: 44px;
+}
+
+.salon-card-content {
+    padding: 23px;
+}
+
+.salon-card h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 11px;
+}
+
+.salon-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 9px;
+}
+
+.salon-meta {
+    border-top: 1px solid #eee9df;
+    border-bottom: 1px solid #eee9df;
+    margin-top: 16px;
+    padding: 13px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: #6f604b;
+}
+
+.salon-card button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background: #b28a4a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.salon-card button:hover {
+    background: #8f6c39;
+}
+
+.customer-footer {
+    background: #191815;
+    text-align: center;
+    color: #ddd;
+    padding: 35px 15px;
+}
+
+.customer-footer h2 {
+    color: #d4b078;
+    font-family: Georgia, serif;
+    margin-bottom: 10px;
+}
+
+.customer-footer p {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 8px;
+}
+
+@media(max-width: 950px) {
+    .salon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 650px) {
+    .customer-header {
+        padding: 0 5%;
+    }
+
+    .customer-main {
+        width: 92%;
+    }
+
+    .welcome-section {
+        padding: 35px 25px;
+        min-height: 270px;
+    }
+
+    .welcome-section h1 {
+        font-size: 32px;
+    }
+
+    .welcome-decoration {
+        right: 5px;
+        font-size: 230px;
+    }
+
+    .search-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .search-controls button {
+        padding: 14px;
+    }
+
+    .salon-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: start;
+        gap: 10px;
+    }
+}

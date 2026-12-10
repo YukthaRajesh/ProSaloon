@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | ProSaloon</title>
+    <link rel="stylesheet" href="/css/customer.css">
+    <link rel="stylesheet" href="/css/salon-details.css">
+</head>
+<body>
+
+<header class="customer-header">
+    <a href="/" class="logo">ProSaloon<span>.</span></a>
+    <nav>
+        <a href="/pages/customer/dashboard.html">Explore Salons</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<main class="details-main">
+    <a href="/pages/customer/dashboard.html" class="back-link">
+        ← Back to Salons
+    </a>
+
+    <section class="booking-page">
+        <span class="eyebrow">CONFIRM YOUR VISIT</span>
+        <h1>Book Your Appointment</h1>
+
+        <div id="bookingSalonInfo">
+            Loading salon details...
+        </div>
+
+        <h2>Selected Services</h2>
+        <div id="bookingServices">
+            Loading selected services...
+        </div>
+
+        <div id="bookingTotal" class="booking-total"></div>
+
+        <form id="appointmentForm">
+            <label for="appointmentDate">Appointment Date</label>
+            <input type="date" id="appointmentDate" required>
+
+            <label for="startTime">Appointment Time</label>
+            <input type="time" id="startTime" required>
+
+            <button type="submit" id="confirmBookingBtn">
+                Confirm Booking
+            </button>
+        </form>
+
+        <p id="bookingMessage" role="status"></p>
+    </section>
+</main>
+
+<footer class="customer-footer">
+    <h2>ProSaloon.</h2>
+    <p>Your beauty. Your style. Your time.</p>
+    <p>© 2026 ProSaloon. All rights reserved.</p>
+</footer>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/book-appointment.js"></script>
+
+</body>
+</html>

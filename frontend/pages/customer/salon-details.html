@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Details | ProSaloon</title>
+    <link rel="stylesheet" href="/css/customer.css">
+    <link rel="stylesheet" href="/css/salon-details.css">
+</head>
+<body>
+
+<header class="customer-header">
+    <a href="/" class="logo">ProSaloon<span>.</span></a>
+    <nav>
+    <a href="/pages/customer/dashboard.html">Explore Salons</a>
+    <a href="/pages/customer/my-bookings.html">My Bookings</a>
+    <a href="#" onclick="logout()">Logout</a>
+</nav>
+</header>
+
+<main class="details-main">
+    <a href="/pages/customer/dashboard.html" class="back-link">
+        ← Back to Salons
+    </a>
+
+    <section id="salonInformation" class="salon-information">
+        <p>Loading salon information...</p>
+    </section>
+
+    <section class="services-section">
+        <div class="services-heading">
+            <span class="eyebrow">OUR SERVICE MENU</span>
+            <h2>Services & Treatments</h2>
+            <p>Select the services you want to book at this salon.</p>
+        </div>
+
+        <div id="serviceList" class="service-grid">
+            <p>Loading services...</p>
+        </div>
+
+        <div class="booking-selection">
+            <p id="selectionSummary">No services selected.</p>
+            <button type="button" id="bookSelectedBtn" disabled>
+                Book Selected Services
+            </button>
+        </div>
+    </section>
+</main>
+
+<footer class="customer-footer">
+    <h2>ProSaloon.</h2>
+    <p>Your beauty. Your style. Your time.</p>
+    <p>© 2026 ProSaloon. All rights reserved.</p>
+</footer>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/salon-details.js"></script>
+
+</body>
+</html>

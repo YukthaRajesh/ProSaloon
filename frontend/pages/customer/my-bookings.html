@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | ProSaloon</title>
+    <link rel="stylesheet" href="/css/customer.css">
+    <link rel="stylesheet" href="/css/my-bookings.css">
+</head>
+<body>
+
+<header class="customer-header">
+    <a href="/" class="logo">ProSaloon<span>.</span></a>
+    <nav>
+        <a href="/pages/customer/dashboard.html">Explore Salons</a>
+        <a href="/pages/customer/my-bookings.html">My Bookings</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<main class="bookings-main">
+    <section class="bookings-heading">
+        <span class="eyebrow">YOUR APPOINTMENTS</span>
+        <h1>My Bookings</h1>
+        <p>Manage and track all your salon appointments in one place.</p>
+    </section>
+
+    <div id="bookingList" class="booking-list">
+        <p class="loading-text">Loading your bookings...</p>
+    </div>
+</main>
+
+<footer class="customer-footer">
+    <h2>ProSaloon.</h2>
+    <p>Your beauty. Your style. Your time.</p>
+    <p>© 2026 ProSaloon. All rights reserved.</p>
+</footer>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/my-bookings.js"></script>
+
+</body>
+</html>

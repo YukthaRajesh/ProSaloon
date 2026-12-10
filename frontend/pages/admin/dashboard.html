@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | ProSaloon</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div class="brand-name">
+                ProSaloon<span>.</span>
+                <small>ADMIN PANEL</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="nav-link active" data-section="overview">
+                <span class="nav-icon">▦</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="#users" class="nav-link" data-section="users">
+                <span class="nav-icon">♙</span>
+                <span>Users</span>
+            </a>
+
+            <a href="#salons" class="nav-link" data-section="salons">
+                <span class="nav-icon">✂</span>
+                <span>Salons</span>
+            </a>
+
+            <a href="#appointments" class="nav-link" data-section="appointments">
+                <span class="nav-icon">▤</span>
+                <span>Appointments</span>
+            </a>
+            <a href="#approvals" class="nav-link" data-section="approvals">
+    <span class="nav-icon">✓</span>
+    <span>Salon Approvals</span>
+</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="profile-avatar" id="adminAvatar">A</div>
+                <div class="profile-details">
+                    <strong id="sidebarAdminName">Administrator</strong>
+                    <span>Super Admin</span>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <span>↪</span> Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <span class="topbar-label">PROSALoon MANAGEMENT</span>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-top-profile">
+                    <div class="top-avatar" id="topAvatar">A</div>
+                    <div>
+                        <strong id="topAdminName">Administrator</strong>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="content-wrapper">
+
+            
+<!-- OVERVIEW SECTION -->
+<section class="dashboard-section active" id="overview">
+
+    <!-- Page Heading -->
+    <div class="overview-page-heading">
+        <div>
+            <span class="eyebrow">ADMINISTRATION / DASHBOARD</span>
+            <h1>Dashboard Overview</h1>
+            <p>Welcome to your ProSaloon administration workspace.</p>
+        </div>
+
+        <button class="outline-btn" id="refreshOverview">
+            ↻ Refresh Dashboard
+        </button>
+    </div>
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+        <div class="welcome-content">
+            <span class="welcome-label">PROSALOOON ADMINISTRATION</span>
+
+            <h1>
+                Welcome back,
+                <span id="welcomeAdminName">Admin</span>!
+            </h1>
+
+            <p>
+                Your central workspace to manage salon partners,
+                customer accounts and appointments. Here's your
+                platform activity at a glance.
+            </p>
+
+            <div class="welcome-status">
+                <span class="welcome-status-dot"></span>
+                Platform Management
+                <span class="welcome-status-divider">|</span>
+                Administrator Access
+            </div>
+        </div>
+
+        <div class="welcome-decoration">
+            <div class="decoration-ring ring-one"></div>
+            <div class="decoration-ring ring-two"></div>
+            <div class="decoration-center">✂</div>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="section-heading overview-stat-heading">
+        <div>
+            <h3>Platform Statistics</h3>
+            <p>A snapshot of your ProSaloon platform.</p>
+        </div>
+        <span class="overview-period">ALL TIME</span>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card overview-stat">
+            <div class="stat-top">
+                <span class="stat-icon purple">♙</span>
+                <span class="stat-caption">TOTAL USERS</span>
+            </div>
+            <h2 id="totalUsers">0</h2>
+            <p>All registered accounts</p>
+            <div class="stat-card-footer">Customer and owner accounts</div>
+        </div>
+
+        <div class="stat-card overview-stat">
+            <div class="stat-top">
+                <span class="stat-icon blue">♧</span>
+                <span class="stat-caption">CUSTOMERS</span>
+            </div>
+            <h2 id="totalCustomers">0</h2>
+            <p>Registered customers</p>
+            <div class="stat-card-footer">Customer accounts</div>
+        </div>
+
+        <div class="stat-card overview-stat">
+            <div class="stat-top">
+                <span class="stat-icon orange">♙</span>
+                <span class="stat-caption">SALON OWNERS</span>
+            </div>
+            <h2 id="totalOwners">0</h2>
+            <p>Registered salon partners</p>
+            <div class="stat-card-footer">Business owner accounts</div>
+        </div>
+
+        <div class="stat-card overview-stat">
+            <div class="stat-top">
+                <span class="stat-icon green">⌂</span>
+                <span class="stat-caption">TOTAL SALONS</span>
+            </div>
+            <h2 id="totalSalons">0</h2>
+            <p>Registered salons</p>
+            <div class="stat-card-footer">Salon business listings</div>
+        </div>
+
+        <div class="stat-card overview-stat">
+            <div class="stat-top">
+                <span class="stat-icon gold">▤</span>
+                <span class="stat-caption">APPOINTMENTS</span>
+            </div>
+            <h2 id="totalBookings">0</h2>
+            <p>Total bookings created</p>
+            <div class="stat-card-footer">Across all salon partners</div>
+        </div>
+
+        <div class="stat-card overview-stat">
+            <div class="stat-top">
+                <span class="stat-icon red">◷</span>
+                <span class="stat-caption">PENDING BOOKINGS</span>
+            </div>
+            <h2 id="pendingBookings">0</h2>
+            <p>Awaiting confirmation</p>
+            <div class="stat-card-footer">Require booking attention</div>
+        </div>
+
+    </div>
+
+    <!-- Appointment and Platform Information -->
+    <div class="overview-grid">
+
+        <div class="overview-card">
+            <div class="card-heading">
+                <div>
+                    <h3>Appointment Summary</h3>
+                    <p>Current booking status distribution</p>
+                </div>
+                <span class="heading-icon">▤</span>
+            </div>
+
+            <div class="summary-row">
+                <span><i class="dot pending-dot"></i> Pending Appointments</span>
+                <strong id="summaryPending">0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span><i class="dot confirmed-dot"></i> Confirmed Appointments</span>
+                <strong id="summaryConfirmed">0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span><i class="dot completed-dot"></i> Completed Appointments</span>
+                <strong id="summaryCompleted">0</strong>
+            </div>
+
+            <a href="#appointments"
+               class="overview-text-link"
+               data-section="appointments">
+                Manage all appointments →
+            </a>
+        </div>
+
+        <div class="overview-card">
+            <div class="card-heading">
+                <div>
+                    <h3>Platform Management</h3>
+                    <p>Available administration modules</p>
+                </div>
+                <span class="heading-icon">✦</span>
+            </div>
+
+            <div class="health-item">
+                <div>
+                    <span class="health-dot"></span>
+                    <span>User Management</span>
+                </div>
+                <strong>Available</strong>
+            </div>
+
+            <div class="health-item">
+                <div>
+                    <span class="health-dot"></span>
+                    <span>Salon Management</span>
+                </div>
+                <strong>Available</strong>
+            </div>
+
+            <div class="health-item">
+                <div>
+                    <span class="health-dot"></span>
+                    <span>Appointment Management</span>
+                </div>
+                <strong>Available</strong>
+            </div>
+
+            <div class="health-item">
+                <div>
+                    <span class="health-dot"></span>
+                    <span>Admin Dashboard</span>
+                </div>
+                <strong>Active</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Information -->
+    <div class="overview-bottom-banner">
+        <div class="overview-bottom-icon">✦</div>
+        <div>
+            <h3>Everything under control</h3>
+            <p>
+                Use the administration panel to monitor registered users,
+                manage salon partners and oversee customer appointments
+                across ProSaloon.
+            </p>
+        </div>
+    </div>
+
+<!-- ANALYTICS SECTION -->
+<div id="dashboardAnalytics" class="dashboard-analytics">
+
+    <div class="section-heading analytics-heading">
+        <div>
+            <h3>Business Analytics</h3>
+            <p>Understand booking trends and platform activity.</p>
+        </div>
+        <span class="analytics-live-label">
+            <span></span> LIVE DATABASE DATA
+        </span>
+    </div>
+
+    <div class="analytics-grid">
+
+        <!-- Monthly Booking Chart -->
+        <div class="analytics-panel monthly-panel">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h3>Monthly Booking Trends</h3>
+                    <p>Bookings created over the last six months</p>
+                </div>
+                <span class="analytics-panel-icon">↗</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="monthlyBookingsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Status Chart -->
+        <div class="analytics-panel status-panel">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h3>Booking Status</h3>
+                    <p>Distribution of all appointments</p>
+                </div>
+                <span class="analytics-panel-icon">◉</span>
+            </div>
+
+            <div class="status-chart-container">
+                <canvas id="bookingStatusChart"></canvas>
+            </div>
+
+            <div id="bookingStatusLegend" class="booking-status-legend"></div>
+        </div>
+
+    </div>
+
+    <!-- Recent Appointments -->
+    <div class="analytics-panel recent-panel">
+
+        <div class="analytics-panel-heading recent-heading">
+            <div>
+                <h3>Recent Appointments</h3>
+                <p>The five most recently created bookings</p>
+            </div>
+
+            <a href="#appointments"
+               class="overview-text-link"
+               data-section="appointments">
+                View all appointments →
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table class="recent-appointments-table">
+                <thead>
+                    <tr>
+                        <th>BOOKING ID</th>
+                        <th>CUSTOMER</th>
+                        <th>SALON</th>
+                        <th>APPOINTMENT DATE</th>
+                        <th>AMOUNT</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentAppointmentsBody">
+                    <tr>
+                        <td colspan="6" class="loading-cell">
+                            Loading recent appointments...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon purple">♙</span>
+                            <span class="stat-caption">ALL ACCOUNTS</span>
+                        </div>
+                        <h2 id="totalUsers">0</h2>
+                        <p>Total Registered Users</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon blue">♧</span>
+                            <span class="stat-caption">CUSTOMERS</span>
+                        </div>
+                        <h2 id="totalCustomers">0</h2>
+                        <p>Registered Customers</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon orange">✂</span>
+                            <span class="stat-caption">SALON OWNERS</span>
+                        </div>
+                        <h2 id="totalOwners">0</h2>
+                        <p>Registered Salon Owners</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon green">⌂</span>
+                            <span class="stat-caption">SALONS</span>
+                        </div>
+                        <h2 id="totalSalons">0</h2>
+                        <p>Registered Salons</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon gold">▤</span>
+                            <span class="stat-caption">APPOINTMENTS</span>
+                        </div>
+                        <h2 id="totalBookings">0</h2>
+                        <p>Total Appointments</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon red">◷</span>
+                            <span class="stat-caption">PENDING</span>
+                        </div>
+                        <h2 id="pendingBookings">0</h2>
+                        <p>Awaiting Confirmation</p>
+                    </div>
+
+                </div>
+
+
+                <!-- SECONDARY OVERVIEW -->
+                <div class="overview-grid">
+
+                    <div class="overview-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Appointment Summary</h3>
+                                <p>Booking status overview</p>
+                            </div>
+                            <span class="heading-icon">▤</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span><i class="dot pending-dot"></i> Pending</span>
+                            <strong id="summaryPending">0</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span><i class="dot confirmed-dot"></i> Confirmed</span>
+                            <strong id="summaryConfirmed">0</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span><i class="dot completed-dot"></i> Completed</span>
+                            <strong id="summaryCompleted">0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="overview-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Platform Health</h3>
+                                <p>Current platform information</p>
+                            </div>
+                            <span class="heading-icon">✦</span>
+                        </div>
+
+                        <div class="health-item">
+                            <div>
+                                <span class="health-dot"></span>
+                                <span>Admin Dashboard</span>
+                            </div>
+                            <strong>Active</strong>
+                        </div>
+
+                        <div class="health-item">
+                            <div>
+                                <span class="health-dot"></span>
+                                <span>User Management</span>
+                            </div>
+                            <strong>Available</strong>
+                        </div>
+
+                        <div class="health-item">
+                            <div>
+                                <span class="health-dot"></span>
+                                <span>Salon Management</span>
+                            </div>
+                            <strong>Available</strong>
+                        </div>
+
+                        <div class="health-item">
+                            <div>
+                                <span class="health-dot"></span>
+                                <span>Booking Management</span>
+                            </div>
+                            <strong>Available</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+<!-- SALON APPROVALS SECTION -->
+<section class="dashboard-section" id="approvals">
+
+    <div class="section-intro">
+        <div>
+            <span class="eyebrow">BUSINESS VERIFICATION</span>
+            <h1>Salon Approvals</h1>
+            <p>Review salon registrations and decide which businesses can join ProSaloon.</p>
+        </div>
+    </div>
+
+    <div class="approval-info-banner">
+        <div class="approval-info-icon">✓</div>
+        <div>
+            <h3>Review new salon registrations</h3>
+            <p>
+                Approving a salon makes it active and visible to customers.
+                Rejected salons will not appear in customer search results.
+            </p>
+        </div>
+    </div>
+
+    <div class="approval-toolbar">
+        <div>
+            <h3>Pending Requests</h3>
+            <p id="pendingApprovalsCount">Loading pending requests...</p>
+        </div>
+
+        <button class="outline-btn" id="refreshApprovals">
+            ↻ Refresh
+        </button>
+    </div>
+
+    <div id="pendingApprovalsContainer" class="approval-list">
+        <div class="approval-loading">Loading salon requests...</div>
+    </div>
+
+</section>
+
+
+
+            <!-- USERS SECTION -->
+            <section class="dashboard-section" id="users">
+
+                <div class="section-intro">
+                    <div>
+                        <span class="eyebrow">ACCOUNT MANAGEMENT</span>
+                        <h1>Users Management</h1>
+                        <p>View and manage customers and salon owners registered on ProSaloon.</p>
+                    </div>
+                </div>
+
+
+                <div class="management-panel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Registered Users</h3>
+                            <p id="usersCount">Loading user accounts...</p>
+                        </div>
+
+                        <div class="toolbar-actions">
+                            <input type="search" id="userSearch" placeholder="Search name or email...">
+
+                            <select id="userRoleFilter">
+                                <option value="all">All Roles</option>
+                                <option value="customer">Customers</option>
+                                <option value="salon_owner">Salon Owners</option>
+                                <option value="admin">Admins</option>
+                            </select>
+
+                            <button class="outline-btn" id="refreshUsers">↻ Refresh</button>
+                        </div>
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>USER</th>
+                                    <th>PHONE</th>
+                                    <th>ROLE</th>
+                                    <th>REGISTERED</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td colspan="6" class="loading-cell">Loading users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- SALONS SECTION -->
+            <section class="dashboard-section" id="salons">
+
+                <div class="section-intro">
+                    <div>
+                        <span class="eyebrow">BUSINESS MANAGEMENT</span>
+                        <h1>Salon Management</h1>
+                        <p>Manage salon registrations, ownership and platform availability.</p>
+                    </div>
+                </div>
+
+
+                <div class="management-panel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Registered Salons</h3>
+                            <p id="salonsCount">Loading salons...</p>
+                        </div>
+
+                        <div class="toolbar-actions">
+                            <input type="search" id="salonSearch" placeholder="Search salon or city...">
+
+                            <select id="salonStatusFilter">
+                                <option value="all">All Salons</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+
+                            <button class="outline-btn" id="refreshSalons">↻ Refresh</button>
+                        </div>
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SALON</th>
+                                    <th>LOCATION</th>
+                                    <th>OWNER</th>
+                                    <th>PHONE</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="salonsTableBody">
+                                <tr>
+                                    <td colspan="6" class="loading-cell">Loading salons...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- APPOINTMENTS SECTION -->
+            <section class="dashboard-section" id="appointments">
+
+                <div class="section-intro">
+                    <div>
+                        <span class="eyebrow">BOOKING MANAGEMENT</span>
+                        <h1>Appointments</h1>
+                        <p>Monitor customer bookings and track appointment activity across all salons.</p>
+                    </div>
+                </div>
+
+
+                <div class="appointment-summary-grid">
+
+                    <div class="mini-stat">
+                        <span>Total Bookings</span>
+                        <strong id="appointmentTotal">0</strong>
+                    </div>
+
+                    <div class="mini-stat">
+                        <span>Pending</span>
+                        <strong id="appointmentPending">0</strong>
+                    </div>
+
+                    <div class="mini-stat">
+                        <span>Confirmed</span>
+                        <strong id="appointmentConfirmed">0</strong>
+                    </div>
+
+                    <div class="mini-stat">
+                        <span>Completed</span>
+                        <strong id="appointmentCompleted">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="management-panel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>All Appointments</h3>
+                            <p id="appointmentsCount">Loading appointments...</p>
+                        </div>
+
+                        <div class="toolbar-actions">
+                            <input type="search" id="appointmentSearch" placeholder="Search customer or salon...">
+
+                            <select id="appointmentStatusFilter">
+                                <option value="all">All Statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="completed">Completed</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+
+                            <button class="outline-btn" id="refreshAppointments">↻ Refresh</button>
+                        </div>
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>BOOKING</th>
+                                    <th>CUSTOMER</th>
+                                    <th>SALON</th>
+                                    <th>DATE & TIME</th>
+                                    <th>SERVICES</th>
+                                    <th>AMOUNT</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="appointmentsTableBody">
+                                <tr>
+                                    <td colspan="7" class="loading-cell">Loading appointments...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="admin-footer">
+                <span>© 2026 ProSaloon. All rights reserved.</span>
+                <span>Admin Management Portal</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="/js/admin.js" defer></script>
+<script src="/js/admin-analytics.js" defer></script>
+
+</body>
+</html>
